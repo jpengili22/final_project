@@ -1,0 +1,30 @@
+<h1>Students in <%= @course.code %> - <%= @course.name %> (<%= @course.semester %>)</h1>
+
+<% if @available_students.any? %>
+  <%= form_with url: course_enrollments_path(@course) do |f| %>
+    <%= f.label :user_id, "Add a student" %>
+    <%= f.select :user_id, @available_students.map { |s| [s.full_name + " (" + s.email + ")", s.id] } %>
+    <%= f.submit "Add" %>
+  <% end %>
+<% else %>
+  <p>All students are already registered in this course.</p>
+<% end %>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th></th>
+  </tr>
+  <% @enrollments.each do |enrollment| %>
+    <tr>
+      <td><%= enrollment.user.full_name %></td>
+      <td><%= enrollment.user.email %></td>
+      <td>
+        <%= button_to "Remove", course_enrollment_path(@course, enrollment), method: :delete, data: { turbo_confirm: "Remove this student from the course? Their grades in this course will be deleted too." } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<p><%= link_to "Back to course", course_path(@course) %></p>
