@@ -11,4 +11,5 @@ Rails.application.routes.draw do
 
   resources :courses
   resources :students, except: [:show]
+  resource :profile, only: [:edit, :update]
 end

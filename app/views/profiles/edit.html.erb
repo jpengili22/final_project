@@ -1,0 +1,24 @@
+<h1>My personal info</h1>
+<p>Leave the password empty if you don't want to change it.</p>
+
+<%= form_with model: @user, url: profile_path, method: :patch do |f| %>
+  <% if @user.errors.any? %>
+    <div>
+      <p><strong>Your info could not be saved:</strong></p>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p><%= f.label :name %><br><%= f.text_field :name %></p>
+  <p><%= f.label :surname %><br><%= f.text_field :surname %></p>
+  <p><%= f.label :email %><br><%= f.email_field :email %></p>
+  <p><%= f.label :password, "New password" %><br><%= f.password_field :password %></p>
+
+  <%= f.submit "Save" %>
+<% end %>
+
+<p><%= link_to "Back to main page", instructor_home_path %></p>
