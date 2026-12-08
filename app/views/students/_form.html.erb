@@ -1,0 +1,19 @@
+<%= form_with model: @student, url: url do |f| %>
+  <% if @student.errors.any? %>
+    <div>
+      <p><strong>The student could not be saved:</strong></p>
+      <ul>
+        <% @student.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p><%= f.label :name %><br><%= f.text_field :name %></p>
+  <p><%= f.label :surname %><br><%= f.text_field :surname %></p>
+  <p><%= f.label :email %><br><%= f.email_field :email %></p>
+  <p><%= f.label :password %><br><%= f.password_field :password %></p>
+
+  <%= f.submit "Save" %>
+<% end %>

@@ -9,9 +9,9 @@ class SessionsController < ApplicationController
     if user && user.authenticate(params[:password])
       session[:user_id] = user.id
       if user.role == "instructor"
-        redirect_to instructor_path
+        redirect_to instructor_home_path
       else
-        redirect_to student_path
+        redirect_to student_home_path
       end
     else
       flash.now[:alert] = "Wrong email or password."

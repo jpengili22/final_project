@@ -1,0 +1,26 @@
+<h1>Students</h1>
+
+<p>
+  <%= link_to "New student", new_student_path %> |
+  <%= link_to "Back to main page", instructor_home_path %>
+</p>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Surname</th>
+    <th>Email</th>
+    <th></th>
+  </tr>
+  <% @students.each do |student| %>
+    <tr>
+      <td><%= student.name %></td>
+      <td><%= student.surname %></td>
+      <td><%= student.email %></td>
+      <td>
+        <%= link_to "Edit", edit_student_path(student) %>
+        <%= button_to "Delete", student_path(student), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
