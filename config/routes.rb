@@ -11,7 +11,13 @@ Rails.application.routes.draw do
 
   resources :courses do
     resources :enrollments, only: [:index, :create, :destroy]
+    resources :assessment_items, except: [:show]
   end
+
+  resources :enrollments, only: [] do
+    resources :grades, except: [:show]
+  end
+
   resources :students, except: [:show]
   resource :profile, only: [:edit, :update]
 end

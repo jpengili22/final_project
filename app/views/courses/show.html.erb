@@ -2,6 +2,7 @@
 
 <div>
   <p><%= link_to "Students registered in this course", course_enrollments_path(@course) %></p>
+  <p><%= link_to "Assessment items", course_assessment_items_path(@course) %></p>
   <%= link_to "Edit this course", edit_course_path(@course) %> |
   <%= link_to "Back to courses", courses_path %>
 

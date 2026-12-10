@@ -1,0 +1,28 @@
+<h1>Assessment items of <%= @course.code %> (<%= @course.semester %>)</h1>
+
+<p><%= link_to "New assessment item", new_course_assessment_item_path(@course) %></p>
+
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Weight</th>
+    <th></th>
+  </tr>
+  <% @items.each do |item| %>
+    <tr>
+      <td><%= item.title %></td>
+      <td><%= (item.weight * 100).round(2) %>%</td>
+      <td>
+        <%= link_to "Edit", edit_course_assessment_item_path(@course, item) %>
+        <%= button_to "Delete", course_assessment_item_path(@course, item), method: :delete, data: { turbo_confirm: "Delete this item? All grades for it will be deleted too." } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<p><strong>Total: <%= (@total * 100).round(2) %>%</strong></p>
+<% if @total.round(4) != 1 %>
+  <p><mark>The weights of all assessment items should add up to 100%.</mark></p>
+<% end %>
+
+<p><%= link_to "Back to course", course_path(@course) %></p>
