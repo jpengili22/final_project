@@ -260,3 +260,105 @@ form.button_to {
 body > header nav a {
     text-decoration: none;
 }
+/* header: olive bar like a university letterhead */
+:root {
+    --header-bg: #55653a;
+    --header-text: #f7f6f1;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --header-bg: #2f3a24;
+    }
+}
+
+body > header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-bottom: none;
+    text-align: left;
+    padding: 0;
+}
+.header-inner {
+    width: min(68rem, 92%);
+    margin: 0 auto;
+    padding: 1.2rem 0 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+/* row 1: bold serif title with the cap */
+.site-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--header-text) !important;
+}
+.site-logo {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* row 2: menu in small capitals */
+body > header nav {
+    padding: 0;
+    margin: 0;
+}
+body > header nav a {
+    color: var(--header-text) !important;
+    opacity: 0.8;
+    border: none;
+    border-radius: 0;
+    margin: 0 1.2rem 0 0;
+    padding: 0;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+body > header nav a:hover,
+body > header nav a.active {
+    opacity: 1;
+    color: #ead7d9 !important;
+    background: none;
+}
+
+/* row 3: login line with a pill for logout */
+.login-info {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--header-text);
+}
+.logout-link {
+    display: inline-block;
+    margin-left: 0.3rem;
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    background: #ead7d9;
+    color: #7a2e3a !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.logout-link:hover {
+    background: #f7f6f1;
+}
+
+/* header on phones */
+@media (max-width: 700px) {
+    .site-title {
+        font-size: 1.25rem;
+    }
+    .site-logo {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+    body > header nav a {
+        margin-right: 0.9rem;
+        font-size: 0.75rem;
+    }
+}

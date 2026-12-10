@@ -23,26 +23,34 @@
 <body>
 <header>
   <div class="header-inner">
-    <%= link_to "Grade Keeping System", welcome_path, class: "site-title" %>
+    <%= link_to welcome_path, class: "site-title" do %>
+      <svg class="site-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 15 L56 26 L32 37 L8 26 Z" fill="currentColor"/>
+        <path d="M19 31 V41 C19 46 45 46 45 41 V31 L32 37 Z" fill="currentColor"/>
+        <path d="M52 28 V39" stroke="#ead7d9" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      Grade Keeping System
+    <% end %>
 
     <nav>
-      <%= link_to "Home", welcome_path %>
+      <%= link_to "Home", welcome_path, class: ("active" if current_page?(welcome_path) || current_page?(root_path)) %>
       <% if current_user && current_user.role == "instructor" %>
-        <%= link_to "Main page", instructor_home_path %>
-        <%= link_to "Courses", courses_path %>
-        <%= link_to "Students", students_path %>
-        <%= link_to "Personal info", edit_profile_path %>
+        <%= link_to "Main page", instructor_home_path, class: ("active" if current_page?(instructor_home_path)) %>
+        <%= link_to "Courses", courses_path, class: ("active" if current_page?(courses_path)) %>
+        <%= link_to "Students", students_path, class: ("active" if current_page?(students_path)) %>
+        <%= link_to "Personal info", edit_profile_path, class: ("active" if current_page?(edit_profile_path)) %>
       <% elsif current_user %>
-        <%= link_to "My courses", student_home_path %>
+        <%= link_to "My courses", student_home_path, class: ("active" if current_page?(student_home_path)) %>
       <% end %>
     </nav>
 
     <p class="login-info">
       <% if current_user %>
         Logged as <%= current_user.role %>: <%= current_user.full_name %>,
-        <%= link_to "click here to logout", logout_path, data: { turbo_method: :delete } %>
+        <%= link_to "click here to logout", logout_path, data: { turbo_method: :delete }, class: "logout-link" %>
       <% else %>
-        Not logged in. <%= link_to "Login", login_path %>
+        Not logged in.
+        <%= link_to "Login", login_path, class: "logout-link" %>
       <% end %>
     </p>
   </div>
