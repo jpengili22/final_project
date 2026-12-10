@@ -3,9 +3,8 @@ class CoursesController < ApplicationController
   before_action :set_course, only: %i[ show edit update destroy ]
   # GET /courses or /courses.json
   def index
-    @courses = Course.all
+    @courses = Course.all.sort_by { |c| [-Course.semester_order(c.semester), c.code] }
   end
-
   # GET /courses/1 or /courses/1.json
   def show
   end

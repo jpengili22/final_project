@@ -3,7 +3,7 @@
 
 <%= form_with model: @user, url: profile_path, method: :patch do |f| %>
   <% if @user.errors.any? %>
-    <div>
+    <div class="form-errors">
       <p><strong>Your info could not be saved:</strong></p>
       <ul>
         <% @user.errors.full_messages.each do |message| %>

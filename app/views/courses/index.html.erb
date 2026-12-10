@@ -2,14 +2,22 @@
 
 <h1>Courses</h1>
 
-<div id="courses">
+<p>
+  <%= link_to "New course", new_course_path %> |
+  <%= link_to "Back to main page", instructor_home_path %>
+</p>
+
+<div class="course-grid">
   <% @courses.each do |course| %>
-    <%= render course %>
-    <p>
-      <%= link_to "Show this course", course %>
-    </p>
+    <div class="course-card">
+      <h3><%= course.code %> - <%= course.name %></h3>
+      <p class="course-meta"><%= course.semester %> · <%= course.enrollments.count %> students</p>
+      <p class="course-links">
+        <%= link_to "View", course %>
+        <%= link_to "Students", course_enrollments_path(course) %>
+        <%= link_to "Assessment items", course_assessment_items_path(course) %>
+        <%= link_to "Edit", edit_course_path(course) %>
+      </p>
+    </div>
   <% end %>
 </div>
-
-<%= link_to "New course", new_course_path %>
-<p><%= link_to "Back to main page", instructor_home_path %></p>

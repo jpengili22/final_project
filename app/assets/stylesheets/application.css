@@ -1,10 +1,192 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* colours: muted olive green, with burgundy and dusty pink as second colours */
+:root {
+    --bg: #f7f6f1;
+    --accent-bg: #eceee3;
+    --text: #2b2d26;
+    --text-light: #6b6e60;
+    --border: #d6d8c9;
+    --accent: #5b6b3a;
+    --accent-hover: #45522b;
+    --accent-text: #ffffff;
+    --marked: #ead7d9;
+    --burgundy: #7a2e3a;
+    --pink: #f1e4e5;
+}
+
+/* same idea but darker, when the computer is in dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1c1e19;
+        --accent-bg: #262920;
+        --text: #e6e6dc;
+        --text-light: #a5a797;
+        --border: #3b3e33;
+        --accent: #a3b37a;
+        --accent-hover: #bccb92;
+        --accent-text: #1c1e19;
+        --marked: #4a2d32;
+        --burgundy: #d99aa4;
+        --pink: #33272a;
+    }
+}
+
+/* wider page */
+body {
+    grid-template-columns: 1fr min(68rem, 92%) 1fr;
+}
+
+/* headings in a serif font, more formal */
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+h1 {
+    font-size: 2.2rem;
+}
+
+/* links without underline */
+a, a:visited {
+    color: var(--accent);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* header: title and menu on the left, not centered */
+body > header {
+    text-align: left;
+    padding: 0;
+}
+.header-inner {
+    width: min(68rem, 92%);
+    margin: 0 auto;
+    padding: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+.site-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    color: var(--text) !important;
+}
+body > header nav {
+    padding: 0;
+}
+body > header nav a {
+    border: none;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+body > header nav a:hover {
+    background: var(--bg);
+}
+.login-info {
+    width: 100%;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* messages */
+.flash {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    margin-top: 1.5rem;
+}
+.notice {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+}
+.alert,
+.form-errors {
+    background: var(--pink);
+    border-left: 4px solid var(--burgundy);
+}
+.form-errors {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* tables: only light lines between rows */
+table {
+    width: 100%;
+    display: table;
+}
+td, th {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0.75rem;
+}
+tr:nth-child(even) {
+    background: transparent;
+}
+
+/* buttons */
+button, input[type="submit"] {
+    border-radius: 6px;
+}
+
+/* delete buttons: small, outlined in burgundy, next to the edit links */
+form.button_to {
+    display: inline;
+}
+.button_to button {
+    background: transparent;
+    color: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    padding: 0.2rem 0.7rem;
+    font-size: 0.85rem;
+    margin: 0 0 0 0.5rem;
+}
+.button_to button:hover {
+    background: var(--burgundy);
+    color: var(--bg);
+}
+/* smaller text inside the error box */
+.form-errors h2 {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+.form-errors ul {
+    margin: 0.3rem 0 0.5rem;
+}
+/* courses page: boxes in two columns */
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.course-card {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+}
+.course-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+}
+.course-meta {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem;
+}
+.course-links a {
+    margin-right: 0.8rem;
+    font-size: 0.95rem;
+}
+
+/* one column on small screens like phones */
+@media (max-width: 700px) {
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+}

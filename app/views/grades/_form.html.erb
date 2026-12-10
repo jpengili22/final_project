@@ -1,6 +1,6 @@
 <%= form_with model: [@enrollment, @grade] do |f| %>
   <% if @grade.errors.any? %>
-    <div>
+    <div class="form-errors">
       <p><strong>The grade could not be saved:</strong></p>
       <ul>
         <% @grade.errors.full_messages.each do |message| %>

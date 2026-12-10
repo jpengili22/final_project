@@ -1,6 +1,6 @@
 <%= form_with model: @student, url: url do |f| %>
   <% if @student.errors.any? %>
-    <div>
+    <div class="form-errors">
       <p><strong>The student could not be saved:</strong></p>
       <ul>
         <% @student.errors.full_messages.each do |message| %>
