@@ -1,0 +1,70 @@
+### get all students
+GET http://localhost:3000/api/students
+Authorization: Basic instructor@test.com Password1
+
+### get one student
+GET http://localhost:3000/api/students/7
+Authorization: Basic instructor@test.com Password1
+
+### create student
+POST http://localhost:3000/api/students
+Authorization: Basic instructor@test.com Password1
+Content-Type: application/json
+
+{
+  "student": { "name": "Api", "surname": "Test", "email": "api.test@test.com", "password": "Password1" }
+}
+
+### create student - wrong data
+POST http://localhost:3000/api/students
+Authorization: Basic instructor@test.com Password1
+Content-Type: application/json
+
+{
+  "student": { "name": "", "surname": "Test", "email": "bad-email", "password": "abc" }
+}
+
+### get all students - logged in as student
+GET http://localhost:3000/api/students
+Authorization: Basic test.student@test.com Password1
+
+### get all students - wrong password
+GET http://localhost:3000/api/students
+Authorization: Basic instructor@test.com WrongPass1
+
+### transcript
+GET http://localhost:3000/api/students/7/transcript
+Authorization: Basic instructor@test.com Password1
+
+### transcript from Spr 2025 to Fall 2025
+GET http://localhost:3000/api/students/7/transcript?start_semester=Spr%202025&end_semester=Fall%202025
+Authorization: Basic instructor@test.com Password1
+
+### transcript - logged in as the student
+GET http://localhost:3000/api/students/7/transcript
+Authorization: Basic test.student@test.com Password1
+
+### submit grades
+POST http://localhost:3000/api/grades
+Authorization: Basic instructor@test.com Password1
+Content-Type: application/json
+
+{
+  "grades": [
+    { "student_id": 7, "course_code": "CS403", "semester": "Fall 2026", "assessment_title": "Midterm", "grade": 95 },
+    { "student_id": 7, "course_code": "CS999", "semester": "Fall 2026", "assessment_title": "Midterm", "grade": 80 },
+    { "student_id": 7, "course_code": "CS403", "semester": "Fall 2026", "assessment_title": "Quiz", "grade": 80 },
+    { "student_id": 7, "course_code": "CS403", "semester": "Fall 2026", "assessment_title": "Final Exam", "grade": 150 }
+  ]
+}
+
+### submit grades - logged in as student
+POST http://localhost:3000/api/grades
+Authorization: Basic test.student@test.com Password1
+Content-Type: application/json
+
+{
+  "grades": [
+    { "student_id": 7, "course_code": "CS403", "semester": "Fall 2026", "assessment_title": "Midterm", "grade": 100 }
+  ]
+}

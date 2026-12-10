@@ -22,4 +22,11 @@ Rails.application.routes.draw do
 
   resources :students, except: [:show]
   resource :profile, only: [:edit, :update]
+
+  namespace :api do
+    resources :students, only: [:index, :show, :create, :update, :destroy] do
+      get :transcript, on: :member
+    end
+    post "grades", to: "grades#create"
+  end
 end
