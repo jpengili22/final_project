@@ -190,3 +190,60 @@ form.button_to {
         grid-template-columns: 1fr;
     }
 }
+
+/* phones and small screens */
+@media (max-width: 700px) {
+    /* smaller text and headings */
+    html {
+        font-size: 15px;
+    }
+    body {
+        font-size: 1rem;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    /* compact header */
+    .header-inner {
+        padding: 0.6rem 0;
+        gap: 0.3rem 0.8rem;
+    }
+    .site-title {
+        font-size: 1.15rem;
+        width: 100%;
+    }
+    body > header nav a {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.9rem;
+    }
+    .login-info {
+        font-size: 0.8rem;
+    }
+
+    /* tables scroll sideways inside themselves instead of squeezing */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    td, th {
+        padding: 0.5rem;
+    }
+
+    /* form fields use the full width */
+    input, select, textarea {
+        width: 100%;
+    }
+
+    /* popup fits the screen */
+    dialog {
+        width: 90%;
+    }
+}
