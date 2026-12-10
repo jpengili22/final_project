@@ -11,7 +11,7 @@
     --marked: #ead7d9;
     --burgundy: #7a2e3a;
     --pink: #f1e4e5;
-    --header-bg: #55653a;
+    --header-bg: #6b7556;
     --header-text: #f7f6f1;
 }
 
@@ -29,7 +29,7 @@
         --marked: #4a2d32;
         --burgundy: #d99aa4;
         --pink: #33272a;
-        --header-bg: #2f3a24;
+        --header-bg: #33382b;
     }
 }
 
@@ -125,13 +125,13 @@ body > header nav a.active {
     margin-left: 0.3rem;
     padding: 0.1rem 0.7rem;
     border-radius: 999px;
-    background: #ead7d9;
-    color: #7a2e3a !important;
+    border: 1px solid rgba(247, 246, 241, 0.5);
+    color: var(--header-text) !important;
     font-size: 0.85rem;
     font-weight: 600;
 }
 .logout-link:hover {
-    background: #f7f6f1;
+    background: rgba(247, 246, 241, 0.15);
 }
 
 /* messages */
