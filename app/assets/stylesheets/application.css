@@ -11,6 +11,8 @@
     --marked: #ead7d9;
     --burgundy: #7a2e3a;
     --pink: #f1e4e5;
+    --header-bg: #55653a;
+    --header-text: #f7f6f1;
 }
 
 /* same idea but darker, when the computer is in dark mode */
@@ -27,6 +29,7 @@
         --marked: #4a2d32;
         --burgundy: #d99aa4;
         --pink: #33272a;
+        --header-bg: #2f3a24;
     }
 }
 
@@ -53,224 +56,7 @@ a:hover {
     color: var(--accent-hover);
 }
 
-/* header: title and menu on the left, not centered */
-body > header {
-    text-align: left;
-    padding: 0;
-}
-.header-inner {
-    width: min(68rem, 92%);
-    margin: 0 auto;
-    padding: 1rem 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-}
-.site-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.4rem;
-    color: var(--text) !important;
-}
-body > header nav {
-    padding: 0;
-}
-body > header nav a {
-    border: none;
-    margin: 0;
-    padding: 0.3rem 0.6rem;
-    border-radius: 6px;
-}
-body > header nav a:hover {
-    background: var(--bg);
-}
-.login-info {
-    width: 100%;
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-light);
-}
-
-/* messages */
-.flash {
-    padding: 0.7rem 1rem;
-    border-radius: 6px;
-    margin-top: 1.5rem;
-}
-.notice {
-    background: var(--accent-bg);
-    border-left: 4px solid var(--accent);
-}
-.alert,
-.form-errors {
-    background: var(--pink);
-    border-left: 4px solid var(--burgundy);
-}
-.form-errors {
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    margin-bottom: 1rem;
-}
-
-/* tables: only light lines between rows */
-table {
-    width: 100%;
-    display: table;
-}
-td, th {
-    border: none;
-    border-bottom: 1px solid var(--border);
-    padding: 0.6rem 0.75rem;
-}
-tr:nth-child(even) {
-    background: transparent;
-}
-
-/* buttons */
-button, input[type="submit"] {
-    border-radius: 6px;
-}
-
-/* delete buttons: small, outlined in burgundy, next to the edit links */
-form.button_to {
-    display: inline;
-}
-.button_to button {
-    background: transparent;
-    color: var(--burgundy);
-    border: 1px solid var(--burgundy);
-    padding: 0.2rem 0.7rem;
-    font-size: 0.85rem;
-    margin: 0 0 0 0.5rem;
-}
-.button_to button:hover {
-    background: var(--burgundy);
-    color: var(--bg);
-}
-/* smaller text inside the error box */
-.form-errors h2 {
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-    margin: 0.5rem 0;
-}
-.form-errors ul {
-    margin: 0.3rem 0 0.5rem;
-}
-/* courses page: boxes in two columns */
-.course-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 1.5rem 0;
-}
-.course-card {
-    background: var(--accent-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-}
-.course-card h3 {
-    margin: 0 0 0.25rem;
-    font-size: 1.2rem;
-}
-.course-meta {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    margin: 0 0 0.75rem;
-}
-.course-links a {
-    margin-right: 0.8rem;
-    font-size: 0.95rem;
-}
-
-/* one column on small screens like phones */
-@media (max-width: 700px) {
-    .course-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* phones and small screens */
-@media (max-width: 700px) {
-    /* smaller text and headings */
-    html {
-        font-size: 15px;
-    }
-    body {
-        font-size: 1rem;
-    }
-    h1 {
-        font-size: 1.6rem;
-    }
-    h2 {
-        font-size: 1.3rem;
-    }
-    h3 {
-        font-size: 1.1rem;
-    }
-
-    /* compact header */
-    .header-inner {
-        padding: 0.6rem 0;
-        gap: 0.3rem 0.8rem;
-    }
-    .site-title {
-        font-size: 1.15rem;
-        width: 100%;
-    }
-    body > header nav a {
-        padding: 0.2rem 0.4rem;
-        font-size: 0.9rem;
-    }
-    .login-info {
-        font-size: 0.8rem;
-    }
-
-    /* tables scroll sideways inside themselves instead of squeezing */
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-    td, th {
-        padding: 0.5rem;
-    }
-
-    /* form fields use the full width */
-    input, select, textarea {
-        width: 100%;
-    }
-
-    /* popup fits the screen */
-    dialog {
-        width: 90%;
-    }
-}
-/* student page: the overall grade stands out a bit */
-.overall-grade {
-    margin: 0 0 0.5rem;
-}
-.overall-grade strong {
-    font-size: 1.3rem;
-    color: var(--accent);
-}
-
-/* no underline on the menu links */
-body > header nav a {
-    text-decoration: none;
-}
 /* header: olive bar like a university letterhead */
-:root {
-    --header-bg: #55653a;
-    --header-text: #f7f6f1;
-}
-@media (prefers-color-scheme: dark) {
-    :root {
-        --header-bg: #2f3a24;
-    }
-}
-
 body > header {
     background: var(--header-bg);
     color: var(--header-text);
@@ -348,8 +134,134 @@ body > header nav a.active {
     background: #f7f6f1;
 }
 
-/* header on phones */
+/* messages */
+.flash {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    margin-top: 1.5rem;
+}
+.notice {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+}
+.alert,
+.form-errors {
+    background: var(--pink);
+    border-left: 4px solid var(--burgundy);
+}
+.form-errors {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* smaller text inside the error box */
+.form-errors h2 {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+.form-errors ul {
+    margin: 0.3rem 0 0.5rem;
+}
+
+/* tables: only light lines between rows */
+table {
+    width: 100%;
+    display: table;
+}
+td, th {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0.75rem;
+}
+tr:nth-child(even) {
+    background: transparent;
+}
+
+/* buttons */
+button, input[type="submit"] {
+    border-radius: 6px;
+}
+
+/* delete buttons: small, outlined in burgundy, next to the edit links */
+form.button_to {
+    display: inline;
+}
+.button_to button {
+    background: transparent;
+    color: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    padding: 0.2rem 0.7rem;
+    font-size: 0.85rem;
+    margin: 0 0 0 0.5rem;
+}
+.button_to button:hover {
+    background: var(--burgundy);
+    color: var(--bg);
+}
+
+/* course boxes in two columns (courses page and student page) */
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.course-card {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+}
+.course-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+}
+.course-meta {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem;
+}
+.course-links a {
+    margin-right: 0.8rem;
+    font-size: 0.95rem;
+}
+
+/* student page: the overall grade stands out a bit */
+.overall-grade {
+    margin: 0 0 0.5rem;
+}
+.overall-grade strong {
+    font-size: 1.3rem;
+    color: var(--accent);
+}
+
+/* phones and small screens */
 @media (max-width: 700px) {
+    /* smaller text and headings */
+    html {
+        font-size: 15px;
+    }
+    body {
+        font-size: 1rem;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    /* smaller header */
+    .header-inner {
+        padding: 0.9rem 0 0.8rem;
+        gap: 0.5rem;
+    }
     .site-title {
         font-size: 1.25rem;
     }
@@ -360,5 +272,33 @@ body > header nav a.active {
     body > header nav a {
         margin-right: 0.9rem;
         font-size: 0.75rem;
+    }
+    .login-info {
+        font-size: 0.8rem;
+    }
+
+    /* course boxes in one column */
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* tables scroll sideways inside themselves instead of squeezing */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    td, th {
+        padding: 0.5rem;
+    }
+
+    /* form fields use the full width */
+    input, select, textarea {
+        width: 100%;
+    }
+
+    /* popup fits the screen */
+    dialog {
+        width: 90%;
     }
 }
