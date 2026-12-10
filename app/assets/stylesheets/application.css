@@ -123,11 +123,11 @@ body > header nav a.active {
 .logout-link {
     display: inline-block;
     margin-left: 0.3rem;
-    padding: 0.1rem 0.7rem;
+    padding: 0 0.55rem;
     border-radius: 999px;
     border: 1px solid rgba(247, 246, 241, 0.5);
     color: var(--header-text) !important;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 .logout-link:hover {
