@@ -247,3 +247,16 @@ form.button_to {
         width: 90%;
     }
 }
+/* student page: the overall grade stands out a bit */
+.overall-grade {
+    margin: 0 0 0.5rem;
+}
+.overall-grade strong {
+    font-size: 1.3rem;
+    color: var(--accent);
+}
+
+/* no underline on the menu links */
+body > header nav a {
+    text-decoration: none;
+}

@@ -2,7 +2,7 @@ class StudentController < ApplicationController
   before_action :require_student
 
   def home
-    @enrollments = current_user.enrollments
+    @enrollments = current_user.enrollments.sort_by { |e| -Course.semester_order(e.course.semester) }
   end
 
   def grades
