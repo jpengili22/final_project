@@ -1,0 +1,20 @@
+<h1>My grades in <%= @enrollment.course.code %> - <%= @enrollment.course.name %> (<%= @enrollment.course.semester %>)</h1>
+
+<table>
+  <tr>
+    <th>Assessment item</th>
+    <th>Weight</th>
+    <th>Score</th>
+  </tr>
+  <% @enrollment.grades.each do |grade| %>
+    <tr>
+      <td><%= grade.assessment_item.title %></td>
+      <td><%= (grade.assessment_item.weight * 100).round(2) %>%</td>
+      <td><%= grade.score %></td>
+    </tr>
+  <% end %>
+</table>
+
+<p><strong>Overall grade: <%= @enrollment.overall_grade %></strong></p>
+
+<p><%= link_to "Back to my courses", student_home_path %></p>

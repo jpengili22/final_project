@@ -9,6 +9,8 @@ Rails.application.routes.draw do
   get "instructor", to: "instructor#home", as: :instructor_home
   get "student", to: "student#home", as: :student_home
 
+  get "student/grades/:id", to: "student#grades", as: :student_grades
+
   resources :courses do
     resources :enrollments, only: [:index, :create, :destroy]
     resources :assessment_items, except: [:show]

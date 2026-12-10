@@ -1,2 +1,26 @@
-<h1>Student#home</h1>
-<p>Find me in app/views/student/home.html.erb</p>
+<h1>My courses</h1>
+
+<% if @enrollments.empty? %>
+  <p>You are not registered in any course yet.</p>
+<% else %>
+  <table>
+    <tr>
+      <th>Code</th>
+      <th>Course</th>
+      <th>Semester</th>
+      <th>Overall grade</th>
+      <th></th>
+    </tr>
+    <% @enrollments.each do |enrollment| %>
+      <tr>
+        <td><%= enrollment.course.code %></td>
+        <td><%= enrollment.course.name %></td>
+        <td><%= enrollment.course.semester %></td>
+        <td><%= enrollment.overall_grade %></td>
+        <td><%= link_to "See grades", student_grades_path(enrollment) %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
+
+<p><%= link_to "Back to welcome page", welcome_path %></p>

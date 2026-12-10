@@ -1,2 +1,72 @@
-<h1>Welcome#index</h1>
-<p>Find me in app/views/welcome/index.html.erb</p>
+<h1>Welcome to the Grade Keeping System</h1>
+
+<p>Courses offered in the last five semesters:</p>
+
+<p>
+  <label for="semester-filter">Semester:</label>
+  <select id="semester-filter" onchange="filterCourses()">
+    <option value="all">All semesters</option>
+    <% @semesters.each do |semester| %>
+      <option value="<%= semester %>"><%= semester %></option>
+    <% end %>
+  </select>
+</p>
+
+<table>
+  <tr>
+    <th>Code</th>
+    <th>Name</th>
+    <th>Semester</th>
+    <th>Enrolled students</th>
+    <th></th>
+  </tr>
+  <% @courses.each do |course| %>
+    <tr class="course-row" data-semester="<%= course.semester %>">
+      <td><%= link_to course.code, course_enrollments_path(course) %></td>
+      <td><%= course.name %></td>
+      <td><%= course.semester %></td>
+      <td><%= course.enrollments.count %></td>
+      <td>
+        <a href="#" onclick="showStats(<%= course.id %>); return false;">Statistics</a>
+
+        <% stats = course.statistics %>
+        <dialog id="stats-<%= course.id %>">
+          <h3>Statistics for <%= course.code %> (<%= course.semester %>)</h3>
+          <p>Based on the overall grades of the students.</p>
+          <ul>
+            <li>Count: <%= stats[:count] %></li>
+            <li>Min: <%= stats[:min] %></li>
+            <li>Max: <%= stats[:max] %></li>
+            <li>Mean: <%= stats[:mean] %></li>
+            <li>Standard deviation: <%= stats[:std_dev] %></li>
+          </ul>
+          <button onclick="closeStats(<%= course.id %>)">Close</button>
+        </dialog>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<script>
+    // show only the rows of the selected semester
+    function filterCourses() {
+        var selected = document.getElementById("semester-filter").value;
+        var rows = document.querySelectorAll(".course-row");
+        rows.forEach(function(row) {
+            if (selected === "all" || row.dataset.semester === selected) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+
+    // open and close the statistics popup
+    function showStats(id) {
+        document.getElementById("stats-" + id).showModal();
+    }
+
+    function closeStats(id) {
+        document.getElementById("stats-" + id).close();
+    }
+</script>
