@@ -21,6 +21,7 @@
       <td><%= enrollment.user.full_name %></td>
       <td><%= enrollment.user.email %></td>
       <td>
+        <%= link_to "Grades", enrollment_grades_path(enrollment) %>
         <%= button_to "Remove", course_enrollment_path(@course, enrollment), method: :delete, data: { turbo_confirm: "Remove this student from the course? Their grades in this course will be deleted too." } %>
       </td>
     </tr>

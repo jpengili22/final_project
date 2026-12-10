@@ -1,2 +1,3 @@
-<h1>Grades#edit</h1>
-<p>Find me in app/views/grades/edit.html.erb</p>
+<h1>Edit grade for <%= @student.full_name %> in <%= @course.code %></h1>
+<%= render "form" %>
+<p><%= link_to "Back", enrollment_grades_path(@enrollment) %></p>

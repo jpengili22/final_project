@@ -1,2 +1,7 @@
-<h1>Grades#new</h1>
-<p>Find me in app/views/grades/new.html.erb</p>
+<h1>Add grade for <%= @student.full_name %> in <%= @course.code %></h1>
+<% if @items.empty? %>
+  <p>This student already has a grade for every assessment item of this course (or the course has no assessment items yet).</p>
+<% else %>
+  <%= render "form" %>
+<% end %>
+<p><%= link_to "Back", enrollment_grades_path(@enrollment) %></p>

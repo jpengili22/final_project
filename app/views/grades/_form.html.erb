@@ -1,0 +1,28 @@
+<%= form_with model: [@enrollment, @grade] do |f| %>
+  <% if @grade.errors.any? %>
+    <div>
+      <p><strong>The grade could not be saved:</strong></p>
+      <ul>
+        <% @grade.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if @grade.new_record? %>
+    <p>
+      <%= f.label :assessment_item_id, "Assessment item" %><br>
+      <%= f.collection_select :assessment_item_id, @items, :id, :title %>
+    </p>
+  <% else %>
+    <p>Assessment item: <strong><%= @grade.assessment_item.title %></strong></p>
+  <% end %>
+
+  <p>
+    <%= f.label :score, "Score (0 - 120)" %><br>
+    <%= f.number_field :score, min: 0, max: 120, step: 1 %>
+  </p>
+
+  <%= f.submit "Save" %>
+<% end %>

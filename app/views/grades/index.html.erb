@@ -1,2 +1,27 @@
-<h1>Grades#index</h1>
-<p>Find me in app/views/grades/index.html.erb</p>
+<h1>Grades of <%= @student.full_name %> in <%= @course.code %> (<%= @course.semester %>)</h1>
+
+<p><%= link_to "Add grade", new_enrollment_grade_path(@enrollment) %></p>
+
+<table>
+  <tr>
+    <th>Assessment item</th>
+    <th>Weight</th>
+    <th>Score</th>
+    <th></th>
+  </tr>
+  <% @grades.each do |grade| %>
+    <tr>
+      <td><%= grade.assessment_item.title %></td>
+      <td><%= (grade.assessment_item.weight * 100).round(2) %>%</td>
+      <td><%= grade.score %></td>
+      <td>
+        <%= link_to "Edit", edit_enrollment_grade_path(@enrollment, grade) %>
+        <%= button_to "Delete", enrollment_grade_path(@enrollment, grade), method: :delete, data: { turbo_confirm: "Delete this grade?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<p><strong>Overall grade: <%= @enrollment.overall_grade %></strong></p>
+
+<p><%= link_to "Back to students of this course", course_enrollments_path(@course) %></p>
