@@ -96,47 +96,7 @@ Some parts took longer than expected. Setting up Rails on Windows with Ruby 4.0 
 
 ## 5. Database ER diagram
 
-```mermaid
-erDiagram
-    USERS ||--o{ ENROLLMENTS : "is registered in"
-    COURSES ||--o{ ENROLLMENTS : "has"
-    COURSES ||--o{ ASSESSMENT_ITEMS : "has"
-    ENROLLMENTS ||--o{ GRADES : "has"
-    ASSESSMENT_ITEMS ||--o{ GRADES : "is graded in"
-
-    USERS {
-        integer id PK
-        string name
-        string surname
-        string email
-        string password_digest
-        string role
-    }
-    COURSES {
-        integer id PK
-        string code
-        string name
-        string semester
-        text catalog_data
-    }
-    ENROLLMENTS {
-        integer id PK
-        integer user_id FK
-        integer course_id FK
-    }
-    ASSESSMENT_ITEMS {
-        integer id PK
-        integer course_id FK
-        string title
-        float weight
-    }
-    GRADES {
-        integer id PK
-        integer enrollment_id FK
-        integer assessment_item_id FK
-        integer score
-    }
-```
+![ER diagram](docs/er_diagram.png)
 
 The users table holds both instructors and students, and the password is stored encrypted in password_digest. Courses are the courses offered in each semester. Enrollments connect a student to a course, and a student can be in the same course only once. Assessment items belong to a course and have a weight, for example Midterm 0.25. Grades connect an enrollment to an assessment item and hold the score, and there can be only one grade per item for each student.
 
